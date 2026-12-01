@@ -15,7 +15,7 @@ RUN dotnet restore src/Packly.Inventory/Packly.Inventory.csproj
 COPY src/ src/
 RUN dotnet publish src/Packly.Inventory/Packly.Inventory.csproj -c Release -o /app --no-restore
 
-FROM mcr.microsoft.com/dotnet/runtime:10.0 AS final
+FROM mcr.microsoft.com/dotnet/runtime:11.0 AS final
 WORKDIR /app
 COPY --from=build /app .
 
