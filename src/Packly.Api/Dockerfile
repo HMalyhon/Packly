@@ -2,7 +2,7 @@
 # depends on Directory.Build.props and friends:
 #   docker build -f src/Packly.Api/Dockerfile .
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 
 # Build configuration and project files first, so the restore layer is cached and
