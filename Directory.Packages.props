@@ -30,7 +30,7 @@
 
   <ItemGroup Label="Persistence">
     <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.14" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.14" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15" />
     <PackageVersion Include="MongoDB.Driver" Version="3.10.0" />
     <!--
       A transitive pin. EF Core, through 10.0.14, asks for a SqlClient that brings
