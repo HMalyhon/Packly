@@ -16,7 +16,7 @@ RUN dotnet restore src/Packly.Projection/Packly.Projection.csproj
 COPY src/ src/
 RUN dotnet publish src/Packly.Projection/Packly.Projection.csproj -c Release -o /app --no-restore
 
-FROM mcr.microsoft.com/dotnet/runtime:10.0 AS final
+FROM mcr.microsoft.com/dotnet/runtime:11.0 AS final
 WORKDIR /app
 COPY --from=build /app .
 
