@@ -394,6 +394,6 @@ and every other service do not.
 The first start is slow while SQL Server initialises; compose health checks gate
 the services that depend on it, so `up` is still one command.
 
-To build or run outside Docker you need the .NET 10 SDK. The connection strings
+To build or run outside Docker you need the .NET 11 SDK. The connection strings
 in each `appsettings.json` point at `localhost`; compose overrides them with
 service names.
