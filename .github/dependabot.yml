@@ -2,11 +2,18 @@ version: 2
 
 # The repository argues about pinning in several places and had nothing watching
 # the pins.
+#
+# One group per ecosystem, so each raises one pull request a month. Ungrouped,
+# .NET 11 arrived as twelve - two images in each of six Dockerfiles - that only
+# made sense finished by hand as one change.
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
 
   # Central package management, so every version lives in one file.
   # MassTransit is held at 8.x on purpose - 9 moved to a commercial licence.
@@ -17,6 +24,9 @@ updates:
     ignore:
       - dependency-name: MassTransit*
         update-types: [version-update:semver-major]
+    groups:
+      nuget:
+        patterns: ["*"]
 
   # The six Dockerfiles, which pin only the major of each base image.
   - package-ecosystem: docker
@@ -24,6 +34,9 @@ updates:
       - /src/*
     schedule:
       interval: monthly
+    groups:
+      dotnet:
+        patterns: ["*"]
 
   # The four backing services, whose tags are in the compose file rather than in
   # any Dockerfile. Mongo is held at 7 deliberately - the compose file records
@@ -35,3 +48,6 @@ updates:
     ignore:
       - dependency-name: mongo
         update-types: [version-update:semver-major]
+    groups:
+      services:
+        patterns: ["*"]
